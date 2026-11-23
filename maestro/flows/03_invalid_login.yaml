@@ -9,7 +9,17 @@ name: S4 Invalid login
 - tapOn:
     id: "password-input"
 - inputText: "wrong"
-- hideKeyboard
+# hideKeyboard is unreliable on iOS, so use the Return key there
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - pressKey: Enter
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - hideKeyboard
 - tapOn:
     id: "login-button"
 - assertVisible: "Invalid credentials"

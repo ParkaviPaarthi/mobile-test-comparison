@@ -1,0 +1,10 @@
+timestamp,tool,run,passed,duration_s
+2026-11-23T18:13:58.032Z,maestro,1,true,43.6
+2026-11-23T18:14:36.334Z,maestro,2,true,38.3
+2026-11-23T18:15:13.951Z,maestro,3,true,37.6
+2026-11-23T18:15:36.211Z,appium,1,true,22.3
+2026-11-23T18:15:58.117Z,appium,2,true,21.9
+2026-11-23T18:16:20.224Z,appium,3,true,22.1
+2026-11-23T18:16:46.598Z,detox,1,true,26.4
+2026-11-23T18:17:12.577Z,detox,2,true,26.0
+2026-11-23T18:17:38.693Z,detox,3,true,26.1

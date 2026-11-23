@@ -11,7 +11,17 @@ name: S1 Login
 - tapOn:
     id: "password-input"
 - inputText: "Password123!"
-- hideKeyboard
+# hideKeyboard is unreliable on iOS, so use the Return key there
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - pressKey: Enter
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - hideKeyboard
 - tapOn:
     id: "login-button"
 - assertVisible:
