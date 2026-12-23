@@ -7,7 +7,10 @@ import { authenticate } from './logic';
 // NOTE: on iOS a plain <View testID> is not exposed to XCUITest unless accessible,
 // so screens are identified by a heading <Text testID> instead.
 
-function LoginScreen({ onLogin }) {
+type LoginScreenProps = { onLogin: () => void };
+type HomeScreenProps = { onLogout: () => void };
+
+function LoginScreen({ onLogin }: LoginScreenProps) {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
@@ -27,11 +30,14 @@ function LoginScreen({ onLogin }) {
       <TextInput
         testID="email-input" style={s.input} placeholder="Email"
         autoCapitalize="none" autoCorrect={false} keyboardType="email-address"
+        autoComplete="off" importantForAutofill="no" textContentType="none"
         value={email} onChangeText={setEmail}
       />
       <TextInput
         testID="password-input" style={s.input} placeholder="Password"
-        secureTextEntry autoCapitalize="none" value={password} onChangeText={setPassword}
+        secureTextEntry autoCapitalize="none"
+        autoComplete="off" importantForAutofill="no" textContentType="none"
+        value={password} onChangeText={setPassword}
       />
       {error ? <Text testID="error-message" style={s.error}>{error}</Text> : null}
       <TouchableOpacity testID="login-button" style={s.button} onPress={submit}>
@@ -41,7 +47,7 @@ function LoginScreen({ onLogin }) {
   );
 }
 
-function HomeScreen({ onLogout }) {
+function HomeScreen({ onLogout }: HomeScreenProps) {
   const [count, setCount] = useState(0);
   return (
     <View style={s.screen}>
@@ -52,8 +58,10 @@ function HomeScreen({ onLogout }) {
           <Text style={s.buttonText}>Add to cart</Text>
         </TouchableOpacity>
       </View>
-      <Text style={s.item}>Cart: </Text>
-      <Text testID="cart-badge" style={s.item}>{String(count)}</Text>
+      <View style={s.row}>
+        <Text style={s.item}>Cart: </Text>
+        <Text testID="cart-badge" style={s.item}>{String(count)}</Text>
+      </View>
       <TouchableOpacity testID="logout-button" style={[s.button, s.secondary]} onPress={onLogout}>
         <Text style={s.buttonText}>Logout</Text>
       </TouchableOpacity>
