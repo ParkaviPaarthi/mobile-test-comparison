@@ -68,6 +68,8 @@ jobs:
 
       - name: Install runner dependencies
         run: |
+          sudo apt-get update
+          sudo apt-get install -y libpulse0
           (cd appium && npm install --no-audit --no-fund)
           (cd appium && (npx appium driver list --installed 2>&1 | grep -q uiautomator2 || npx appium driver install uiautomator2))
           (cd appium && npx appium driver list --installed)
