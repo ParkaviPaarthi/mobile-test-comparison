@@ -91,7 +91,7 @@ jobs:
           RUNS: ${{ github.event.inputs.runs || '1' }}
         with:
           api-level: 34
-          target: google_apis
+          target: default
           arch: x86_64
           profile: pixel_6
           avd-name: Pixel_6a

@@ -2,7 +2,7 @@ appId: com.mobilecompare.app
 name: S1 Login
 ---
 - launchApp:
-    clearState: true
+    clearState: false
 - assertVisible:
     id: "login-screen"
 - tapOn:
