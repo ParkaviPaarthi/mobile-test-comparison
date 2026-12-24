@@ -10,10 +10,6 @@ rm -f results/results.csv          # start clean; don't mix with locally committ
 adb devices
 adb install -r apps/android.apk    # needed by Maestro; Appium and Detox install the app themselves
 
-# Keep background launcher ANRs from covering the app under test. Foreground ANRs
-# remain visible so a hang in MobileCompare still fails the E2E suites.
-adb shell settings put global anr_show_background 0
-
 # Appium server is started once and stays up, so its startup is NOT in the timings
 # (same caveat as the README).
 (cd appium && npx appium --log-level warn > ../results/appium-server.log 2>&1 &)
