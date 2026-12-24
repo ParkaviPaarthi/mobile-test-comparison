@@ -2,7 +2,7 @@ appId: com.mobilecompare.app
 name: S4 Invalid login
 ---
 - launchApp:
-    clearState: true
+    clearState: false
 - tapOn:
     id: "email-input"
 - inputText: "test@example.com"
